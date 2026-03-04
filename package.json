@@ -1,0 +1,48 @@
+{
+  "name": "video-downloader-01",
+  "version": "1.0.0",
+  "description": "Desktop app to download supported videos as MP4 with audio",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:web": "node server.js",
+    "package:mac": "electron-builder --mac",
+    "package:mac:dir": "electron-builder --mac --dir",
+    "package:mac:share": "./scripts/package-mac-share.sh"
+  },
+  "keywords": [
+    "video",
+    "youtube",
+    "vimeo",
+    "pinterest",
+    "downloader"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.viddrop.desktop",
+    "productName": "VidDrop",
+    "icon": "1x/viddrop_logo_v3.png",
+    "files": [
+      "electron/**/*",
+      "public/**/*",
+      "server.js",
+      "package.json",
+      "1x/viddrop_logo_v3.png"
+    ],
+    "mac": {
+      "icon": "1x/viddrop_logo_v3.png",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.video"
+    }
+  }
+}
